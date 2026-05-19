@@ -1,0 +1,203 @@
+/* --- 1. VARIABILE & RESET MODERN --- */
+:root {
+    --culoare-baza: #2c3e50;
+    --verde-wolf: #27ae60;
+    --verde-neon: #2ecc71;
+    --fundal-albastru: #ebf0f3;
+    --alb: #ffffff;
+    --umbra-soft: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--fundal-albastru);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Mai modern decât Times */
+    color: var(--culoare-baza);
+    line-height: 1.6;
+}
+
+/* --- 2. ANIMAȚIE CSS (Cerința 2) --- */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseVerde {
+    0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+/* Aplicăm animația pe header */
+header {
+    background: linear-gradient(135deg, var(--culoare-baza), #34495e);
+    color: var(--alb);
+    padding: 40px 5%;
+    text-align: center;
+    animation: slideDown 0.8s ease-out;
+}
+
+header img.logo { width: 150px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+
+/* --- 3. MENIU RESPONSIVE (Cerința 1) --- */
+nav, .meniu-nav {
+    background-color: var(--alb);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul, .meniu-nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap; /* Esențial pentru Responsive */
+}
+
+nav a, .meniu-nav a {
+    color: var(--culoare-baza);
+    text-decoration: none;
+    padding: 20px 25px;
+    display: block;
+    font-weight: 600;
+    transition: 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover, .meniu-nav a:hover {
+    color: var(--verde-wolf);
+    border-bottom: 3px solid var(--verde-wolf);
+    background: rgba(39, 174, 96, 0.05);
+}
+
+/* --- 4. ECHIPA (CARDURI MODERNE) --- */
+.zona-specialisti {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.medic-rand {
+    display: flex;
+    align-items: center;
+    background: var(--alb);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: var(--umbra-soft);
+    transition: transform 0.3s ease;
+    border: none; /* Scoatem bordura veche */
+}
+
+.medic-rand:hover { transform: translateY(-5px); }
+
+.medic-rand img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--verde-wolf);
+}
+
+/* --- 5. FORMULAR STILIZAT (Cerințele generale) --- */
+.panou-formular {
+    width: 90%;
+    max-width: 650px;
+    background: var(--alb);
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--umbra-soft);
+    border: none;
+}
+
+/* Selectori descendenți și Pseudo-clase */
+.form-stilizat fieldset {
+    border: 1px solid #eee;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.grup-input label {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+}
+
+/* Stilizare Input & Focus */
+.grup-input input, textarea, .select-stilizat {
+    border: 2px solid #f0f0f0 !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    transition: 0.3s !important;
+    background: #fcfcfc;
+}
+
+.grup-input input:focus, textarea:focus {
+    border-color: var(--verde-wolf) !important;
+    background: var(--alb);
+    outline: none;
+    box-shadow: 0 0 10px rgba(39, 174, 96, 0.1);
+}
+
+/* Butonul de trimitere (Selector de ID) */
+#buton-trimite, .buton-trimite {
+    background: var(--verde-wolf);
+    color: var(--alb);
+    border-radius: 50px;
+    padding: 15px 40px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: pulseVerde 2s infinite; /* Adăugăm un puls discret */
+}
+
+#buton-trimite:hover {
+    background: var(--verde-neon);
+    transform: scale(1.05);
+}
+
+/* --- 6. TABELE --- */
+table {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--umbra-soft);
+    border: none !important;
+}
+
+th {
+    background: var(--culoare-baza) !important;
+    color: var(--alb);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+/* --- 7. MEDIA QUERIES (Responsive - Cerința 1) --- */
+@media screen and (max-width: 768px) {
+    header { padding: 30px 20px; }
+    header h1 { font-size: 1.6em; }
+    
+    nav ul, .meniu-nav ul { flex-direction: column; }
+    nav a { text-align: center; padding: 15px; border-bottom: 1px solid #eee; }
+    
+    .medic-rand { flex-direction: column; text-align: center; }
+    .medic-rand img { margin-bottom: 20px; }
+    
+    .panou-formular { width: 95%; padding: 20px; }
+    .butoane-form { flex-direction: column; }
+}
+
+/* Pseudo-element (Cerința generală) */
+.titlu-centrat::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: var(--verde-wolf);
+    margin: 10px auto;
+}
